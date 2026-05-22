@@ -1,0 +1,155 @@
+:root {
+  --bg-1: #fff9e6;
+  --bg-2: #ffe3b3;
+  --ink: #2a1d00;
+  --accent: #c62828;
+  --accent-2: #ff8f00;
+  --card: #fffdf7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, var(--bg-1), var(--bg-2) 70%);
+}
+
+.app {
+  width: min(92vw, 560px);
+  border: 4px solid #000;
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--card);
+  box-shadow: 10px 10px 0 #000;
+}
+
+.panel {
+  display: none;
+  text-align: center;
+}
+
+.panel.active {
+  display: block;
+  animation: show 220ms ease;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+.primary {
+  border: 3px solid #000;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--accent-2);
+  color: #1b1400;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.tap {
+  width: min(72vw, 280px);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 6px solid #000;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  font-weight: 900;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 10px 0 #6e1111;
+}
+
+.tap:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 #6e1111;
+}
+
+.ad-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.ad-overlay.show {
+  display: flex;
+}
+
+.ad-card {
+  width: min(92vw, 460px);
+  border: 5px solid #000;
+  border-radius: 16px;
+  padding: 20px;
+  background: linear-gradient(180deg, #fff 0%, #ffeec9 100%);
+  text-align: center;
+}
+
+.ad-label {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: #000;
+  color: #fff;
+}
+
+.ad-copy {
+  margin: 12px 0;
+}
+
+.ad-banner {
+  margin: 16px 0;
+  padding: 10px;
+  border: 3px dashed #000;
+  font-weight: 700;
+  background: #fff5cf;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+  }
+
+  .tap {
+    width: min(76vw, 240px);
+  }
+}
